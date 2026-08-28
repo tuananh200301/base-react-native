@@ -1,56 +1,84 @@
-# Welcome to your Expo app 👋
+# React Native Base 🚀
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Welcome to **React Native Base**! This is a base project built with [Expo](https://expo.dev) to help you quickly bootstrap a new application, pre-configured with the most popular modern tools and libraries.
 
-## Get started
+## 🛠 Technologies Used
 
-1. Install dependencies
+- **[Expo SDK 57](https://docs.expo.dev/versions/v57.0.0/)**: The most powerful framework for React Native.
+- **[React Native 0.86](https://reactnative.dev/)**: Core framework for building cross-platform applications.
+- **[Expo Router](https://docs.expo.dev/router/introduction/)**: A powerful and flexible file-based routing system.
+- **[Reanimated 4](https://docs.swmansion.com/react-native-reanimated/)**: Smooth and high-performance animations library.
+- **TypeScript**: Provides static typing for robust and maintainable code.
 
-   ```bash
-   npm install
-   ```
+## 📁 Project Structure
 
-2. Start the app
+The project is neatly organized within the `src` directory:
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+ReactNativeBase/
+├── assets/          # Contains static assets like images, fonts, icons, etc.
+├── scripts/         # Scripts for automation or setup tasks
+├── src/             # Main source code directory
+│   ├── app/         # Screens based on Expo Router's file-based routing
+│   ├── components/  # Reusable UI components (e.g., Button, Input, etc.)
+│   ├── constants/   # App-wide constants (e.g., Colors, Typography, Configs, etc.)
+│   ├── hooks/       # Custom React hooks (e.g., useTheme, useAuth, etc.)
+│   └── global.css   # Global styles for the project
+├── app.json         # Expo project configuration (App name, icon, splash screen, plugins, etc.)
+└── package.json     # Project dependencies and executable scripts
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🚀 Installation & Setup
 
-### Other setup steps
+### 1. System Requirements
+- Ensure you have [Node.js](https://nodejs.org/) installed (latest LTS version recommended).
+- Have an iOS/Android emulator set up on your machine, or install the **Expo Go** app on your physical device.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### 2. Install Dependencies
 
-## Learn more
+Open a terminal at the root of the project and run:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 3. Start the App
 
-## Join the community
+Once dependencies are installed, start the development server (Metro Bundler) by running:
 
-Join our community of developers creating universal apps.
+```bash
+npx expo start
+```
+*(You can also use `npm start`)*
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This command will start the Metro Bundler. From the terminal, you can:
+- Press `a` to open the app on an **Android Emulator** (Requires Android Studio & a virtual device).
+- Press `i` to open the app on an **iOS Simulator** (Requires macOS with Xcode).
+- Press `w` to open the app in a **Web Browser**.
+- Press `r` to reload the app.
+- Press `m` to toggle the developer menu.
+- Scan the QR code using the **Expo Go** app on your physical device.
+
+## 💡 Other Useful Commands
+
+You can quickly run pre-configured commands from `package.json`:
+
+- **Run directly on Android Emulator:**
+  ```bash
+  npm run android
+  ```
+- **Run directly on iOS Simulator:**
+  ```bash
+  npm run ios
+  ```
+- **Run on Web:**
+  ```bash
+  npm run web
+  ```
+- **Code Linting:**
+  ```bash
+  npm run lint
+  ```
+
+## 🤝 Contributing
+If you have ideas to improve this base project, feel free to create a **Pull Request** or open an **Issue** on the repository. All contributions are highly appreciated!
