@@ -32,6 +32,7 @@ export default function ProfileScreen() {
     {
       icon: <EvilIcons name='location' size={30} color={theme.text} />,
       text: 'Delivery Address',
+      route: '/delivery-address',
     },
     {
       icon: <EvilIcons name='gear' size={30} color={theme.text} />,
@@ -61,8 +62,8 @@ export default function ProfileScreen() {
       </View>
 
       {listAction.map((item, index) => (
-        <TouchableOpacity 
-          style={[styles.actionButton, { backgroundColor: theme.background }]} 
+        <TouchableOpacity
+          style={[styles.actionButton, { backgroundColor: theme.background }]}
           key={index}
           onPress={() => 'route' in item && item.route ? router.push(item.route as any) : undefined}
         >

@@ -1,5 +1,5 @@
-import React from 'react';
-import { StyleSheet, View, TextInput, TouchableOpacity, ScrollView } from 'react-native';
+import React, { useState } from 'react';
+import { StyleSheet, View, TextInput, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { useAuth } from '@/context/AuthContext';
@@ -10,6 +10,20 @@ export default function MyAccountScreen() {
   const { user } = useAuth();
   const theme = useTheme();
 
+  const [isEditing, setIsEditing] = useState(false);
+  const [name, setName] = useState(user?.name || '');
+  const [phone, setPhone] = useState('');
+
+  const handleSave = () => {
+    if (!name.trim()) {
+      Alert.alert('Error', 'Name cannot be empty.');
+      return;
+    }
+    // TODO: Call API to update user profile
+    setIsEditing(false);
+    Alert.alert('Success', 'Profile updated successfully!');
+  };
+
   return (
     <ThemedView style={[styles.container, { backgroundColor: theme.backgroundElement }]}>
       <Stack.Screen options={{ title: 'My Account Detail', headerBackTitle: 'Profile' }} />
@@ -17,7 +31,7 @@ export default function MyAccountScreen() {
         <View style={styles.avatarContainer}>
           <View style={styles.avatar}>
             <ThemedText style={styles.avatarText}>
-              {user?.name?.charAt(0).toUpperCase() || 'U'}
+              {name.charAt(0).toUpperCase() || 'U'}
             </ThemedText>
           </View>
         </View>
@@ -25,34 +39,60 @@ export default function MyAccountScreen() {
         <View style={styles.formGroup}>
           <ThemedText style={styles.label}>Full Name</ThemedText>
           <TextInput
-            style={[styles.input, { backgroundColor: theme.background, borderColor: theme.backgroundSelected, color: theme.text }]}
-            value={user?.name || ''}
-            editable={false}
+            style={[
+              styles.input, 
+              { 
+                backgroundColor: isEditing ? theme.background : theme.backgroundElement, 
+                borderColor: theme.backgroundSelected, 
+                color: isEditing ? theme.text : theme.textSecondary 
+              }
+            ]}
+            value={name}
+            onChangeText={setName}
+            editable={isEditing}
+            placeholder="Enter your name"
+            placeholderTextColor="#888"
           />
         </View>
 
         <View style={styles.formGroup}>
           <ThemedText style={styles.label}>Email Address</ThemedText>
           <TextInput
-            style={[styles.input, { backgroundColor: theme.background, borderColor: theme.backgroundSelected, color: theme.text }]}
+            style={[styles.input, { backgroundColor: theme.backgroundElement, borderColor: theme.backgroundSelected, color: theme.textSecondary }]}
             value={user?.email || ''}
-            editable={false}
+            editable={false} // Email usually cannot be changed here easily
           />
         </View>
         
         <View style={styles.formGroup}>
           <ThemedText style={styles.label}>Phone Number</ThemedText>
           <TextInput
-            style={[styles.input, { backgroundColor: theme.background, borderColor: theme.backgroundSelected, color: theme.text }]}
+            style={[
+              styles.input, 
+              { 
+                backgroundColor: isEditing ? theme.background : theme.backgroundElement, 
+                borderColor: theme.backgroundSelected, 
+                color: isEditing ? theme.text : theme.textSecondary 
+              }
+            ]}
+            value={phone}
+            onChangeText={setPhone}
+            editable={isEditing}
             placeholder="Not set"
-            placeholderTextColor="#999"
-            editable={false}
+            placeholderTextColor="#888"
+            keyboardType="phone-pad"
           />
         </View>
 
-        <TouchableOpacity style={styles.editButton}>
-          <ThemedText style={styles.editButtonText}>Edit Profile</ThemedText>
-        </TouchableOpacity>
+        {isEditing ? (
+          <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
+            <ThemedText style={styles.saveButtonText}>Save Profile</ThemedText>
+          </TouchableOpacity>
+        ) : (
+          <TouchableOpacity style={styles.editButton} onPress={() => setIsEditing(true)}>
+            <ThemedText style={styles.editButtonText}>Edit Profile</ThemedText>
+          </TouchableOpacity>
+        )}
       </ScrollView>
     </ThemedView>
   );
@@ -117,6 +157,23 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   editButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  saveButton: {
+    backgroundColor: '#4CAF50',
+    paddingVertical: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 24,
+    shadowColor: '#4CAF50',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  saveButtonText: {
     color: '#fff',
     fontSize: 16,
     fontWeight: 'bold',
