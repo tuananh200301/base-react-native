@@ -42,6 +42,7 @@ export default function ProfileScreen() {
     {
       icon: <EvilIcons name='question' size={30} color={theme.text} />,
       text: 'Help Center',
+      route: '/help-center',
     },
   ];
 
@@ -54,10 +55,10 @@ export default function ProfileScreen() {
       <View style={styles.infoSection}>
         <View style={styles.avatar}>
           <ThemedText style={styles.avatarText}>
-            {user?.name?.charAt(0).toUpperCase() || 'U'}
+            {user?.fullName?.charAt(0).toUpperCase() || 'U'}
           </ThemedText>
         </View>
-        <ThemedText style={styles.name}>{user?.name || 'User'}</ThemedText>
+        <ThemedText style={styles.name}>{user?.fullName || 'User'}</ThemedText>
         <ThemedText style={styles.email}>{user?.email || 'email@example.com'}</ThemedText>
       </View>
 

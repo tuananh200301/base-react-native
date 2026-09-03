@@ -52,7 +52,7 @@ export default function DeliveryAddressScreen() {
             setIsDefault(addr.isDefault);
         } else {
             setEditingId(null);
-            setName(user?.name || '');
+            setName(user?.fullName || '');
             setPhone('');
             setAddressText('');
             setIsDefault(addresses.length === 0);
@@ -69,7 +69,7 @@ export default function DeliveryAddressScreen() {
         try {
             setIsSaving(true);
             const data = { name, phone, address: addressText, isDefault };
-            
+
             if (editingId) {
                 await addressService.updateAddress(editingId, data);
                 Alert.alert('Success', 'Address updated successfully!');
@@ -77,7 +77,7 @@ export default function DeliveryAddressScreen() {
                 await addressService.createAddress(data);
                 Alert.alert('Success', 'Address added successfully!');
             }
-            
+
             await loadAddresses();
             setIsFormVisible(false);
         } catch (error) {
@@ -91,8 +91,8 @@ export default function DeliveryAddressScreen() {
     const handleDelete = (id: string) => {
         Alert.alert('Confirm Delete', 'Are you sure you want to delete this address?', [
             { text: 'Cancel', style: 'cancel' },
-            { 
-                text: 'Delete', 
+            {
+                text: 'Delete',
                 style: 'destructive',
                 onPress: async () => {
                     try {
@@ -111,17 +111,17 @@ export default function DeliveryAddressScreen() {
 
     return (
         <ThemedView style={[styles.container, { backgroundColor: themeColors.backgroundElement }]}>
-            <Stack.Screen 
-                options={{ 
-                    title: isFormVisible ? (editingId ? 'Edit Address' : 'Add New Address') : 'Delivery Addresses', 
+            <Stack.Screen
+                options={{
+                    title: isFormVisible ? (editingId ? 'Edit Address' : 'Add New Address') : 'Delivery Addresses',
                     headerLeft: isFormVisible ? () => (
                         <TouchableOpacity onPress={() => setIsFormVisible(false)} style={styles.headerBackButton}>
                             <Ionicons name="arrow-back" size={24} color={themeColors.text} />
                         </TouchableOpacity>
                     ) : undefined
-                }} 
+                }}
             />
-            
+
             {isFormVisible ? (
                 // FORM VIEW
                 <ScrollView contentContainerStyle={styles.content}>
@@ -164,21 +164,21 @@ export default function DeliveryAddressScreen() {
                         />
                     </View>
 
-                    <TouchableOpacity 
+                    <TouchableOpacity
                         style={[styles.checkboxContainer, { borderColor: themeColors.backgroundSelected, backgroundColor: themeColors.background }]}
                         onPress={() => !isSaving && setIsDefault(!isDefault)}
                     >
-                        <Ionicons 
-                            name={isDefault ? "checkbox" : "square-outline"} 
-                            size={24} 
-                            color={isDefault ? "#0a7ea4" : themeColors.textSecondary} 
+                        <Ionicons
+                            name={isDefault ? "checkbox" : "square-outline"}
+                            size={24}
+                            color={isDefault ? "#0a7ea4" : themeColors.textSecondary}
                         />
                         <ThemedText style={styles.checkboxLabel}>Set as Default Address</ThemedText>
                     </TouchableOpacity>
 
                     <View style={styles.formActions}>
-                        <TouchableOpacity 
-                            style={[styles.cancelButton, { backgroundColor: themeColors.backgroundSelected }]} 
+                        <TouchableOpacity
+                            style={[styles.cancelButton, { backgroundColor: themeColors.backgroundSelected }]}
                             onPress={() => !isSaving && setIsFormVisible(false)}
                         >
                             <ThemedText style={{ color: themeColors.text, fontWeight: 'bold' }}>Cancel</ThemedText>
@@ -216,12 +216,12 @@ export default function DeliveryAddressScreen() {
                                             <ThemedText style={styles.editText}>Edit</ThemedText>
                                         </TouchableOpacity>
                                     </View>
-                                    
+
                                     <ThemedText style={[styles.addressPhone, { color: themeColors.textSecondary }]}>{addr.phone}</ThemedText>
                                     <ThemedText style={[styles.addressText, { color: themeColors.textSecondary }]}>{addr.address}</ThemedText>
-                                    
+
                                     {!addr.isDefault && (
-                                        <TouchableOpacity 
+                                        <TouchableOpacity
                                             style={styles.deleteButton}
                                             onPress={() => handleDelete(addr.id)}
                                         >
@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
-    
+
     // --- LIST STYLES ---
     addressCard: {
         borderRadius: 12,

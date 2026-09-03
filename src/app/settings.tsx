@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, View, Switch, TouchableOpacity, ScrollView } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAppTheme } from '@/context/ThemeContext';
 import { useTheme } from '@/hooks/use-theme';
@@ -16,10 +16,10 @@ export default function SettingsScreen() {
     <ThemedView style={[styles.container, { backgroundColor: themeColors.backgroundElement }]}>
       <Stack.Screen options={{ title: 'Settings', headerBackTitle: 'Profile' }} />
       <ScrollView contentContainerStyle={styles.content}>
-        
+
         <View style={styles.section}>
           <ThemedText style={styles.sectionTitle}>General</ThemedText>
-          
+
           <View style={[styles.settingItem, { backgroundColor: themeColors.background, borderBottomColor: themeColors.backgroundSelected }]}>
             <View style={styles.settingInfo}>
               <Ionicons name="notifications-outline" size={24} color={themeColors.text} />
@@ -60,8 +60,8 @@ export default function SettingsScreen() {
 
         <View style={styles.section}>
           <ThemedText style={styles.sectionTitle}>About</ThemedText>
-          
-          <TouchableOpacity style={[styles.settingItem, { backgroundColor: themeColors.background, borderBottomColor: themeColors.backgroundSelected }]}>
+
+          <TouchableOpacity style={[styles.settingItem, { backgroundColor: themeColors.background, borderBottomColor: themeColors.backgroundSelected }]} onPress={() => router.push('/terms')}>
             <View style={styles.settingInfo}>
               <Ionicons name="document-text-outline" size={24} color={themeColors.text} />
               <ThemedText style={styles.settingText}>Terms of Service</ThemedText>
@@ -69,7 +69,7 @@ export default function SettingsScreen() {
             <Ionicons name="chevron-forward" size={20} color={themeColors.textSecondary} />
           </TouchableOpacity>
 
-          <TouchableOpacity style={[styles.settingItem, { backgroundColor: themeColors.background, borderBottomColor: themeColors.backgroundSelected }]}>
+          <TouchableOpacity style={[styles.settingItem, { backgroundColor: themeColors.background, borderBottomColor: themeColors.backgroundSelected }]} onPress={() => router.push('/privacy')}>
             <View style={styles.settingInfo}>
               <Ionicons name="shield-checkmark-outline" size={24} color={themeColors.text} />
               <ThemedText style={styles.settingText}>Privacy Policy</ThemedText>

@@ -1,25 +1,23 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api from '../services/api';
+import { authService, Profile } from '@/services/auth';
 
-export interface User {
-  id: string;
-  email: string;
-  name: string;
-}
+
 
 interface AuthContextType {
-  user: User | null;
+  user: Profile | null;
   login: (email: string, pass: string) => Promise<void>;
   register: (email: string, pass: string, fullName: string) => Promise<void>;
   logout: () => Promise<void>;
+  updateUser: (userData: Partial<Profile>) => void;
   isLoading: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<Profile | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   // Check for saved token and fetch user profile
@@ -28,16 +26,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       try {
         const token = await AsyncStorage.getItem('@auth_token');
         if (token) {
-          // If we have a token, we might want to fetch the current user profile
-          // This requires a /auth/profile endpoint on your NestJS API
           try {
-             // For now, we'll assume there's a /auth/profile endpoint
-             // If not, we might just set a generic user or wait until we build it
-             const response = await api.get('/auth/profile');
-             setUser(response.data);
+            const data = await authService.getProfile();
+            setUser(data);
           } catch (apiError) {
-             console.log('Failed to fetch user profile, token might be invalid');
-             await AsyncStorage.removeItem('@auth_token');
+            console.log('Failed to fetch user profile, token might be invalid');
+            await AsyncStorage.removeItem('@auth_token');
           }
         }
       } catch (error) {
@@ -54,16 +48,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // Assuming your NestJS endpoint is POST /auth/login
       const response = await api.post('/auth/login', { email, password: pass });
       const { access_token, user: userData } = response.data;
-      
+
       if (access_token) {
         await AsyncStorage.setItem('@auth_token', access_token);
       }
-      
+
       if (userData) {
         setUser(userData);
       } else {
         // Fallback if API doesn't return user info directly on login
-        setUser({ id: '1', email, name: email.split('@')[0] });
+        setUser({ id: '1', email, fullName: email.split('@')[0] });
       }
     } catch (error) {
       console.error('Login error', error);
@@ -75,11 +69,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const response = await api.post('/auth/register', { email, password: pass, fullName });
       const { access_token, user: userData } = response.data;
-      
+
       if (access_token) {
         await AsyncStorage.setItem('@auth_token', access_token);
       }
-      
+
       if (userData) {
         setUser(userData);
       }
@@ -98,8 +92,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const updateUser = (userData: Partial<Profile>) => {
+    setUser((prevUser) => prevUser ? { ...prevUser, ...userData } : null);
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, isLoading }}>
+    <AuthContext.Provider value={{ user, login, register, logout, updateUser, isLoading }}>
       {children}
     </AuthContext.Provider>
   );

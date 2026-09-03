@@ -83,6 +83,21 @@ export default function RegisterScreen() {
             />
           </View>
 
+          <View style={styles.policyContainer}>
+            <ThemedText style={[styles.policyText, { color: theme.textSecondary }]}>
+              By registering, you agree to our{' '}
+            </ThemedText>
+            <TouchableOpacity onPress={() => router.push('/terms')}>
+              <ThemedText style={styles.policyLink}>Terms of Service</ThemedText>
+            </TouchableOpacity>
+            <ThemedText style={[styles.policyText, { color: theme.textSecondary }]}>
+              {' '}and{' '}
+            </ThemedText>
+            <TouchableOpacity onPress={() => router.push('/privacy')}>
+              <ThemedText style={styles.policyLink}>Privacy Policy</ThemedText>
+            </TouchableOpacity>
+          </View>
+
           <TouchableOpacity 
             style={[styles.registerButton, isSubmitting && styles.disabledButton]} 
             onPress={handleRegister}
@@ -159,6 +174,21 @@ const styles = StyleSheet.create({
   loginLinkText: {
     color: '#0a7ea4',
     fontSize: 14,
+    fontWeight: 'bold',
+  },
+  policyContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    marginBottom: 20,
+    marginTop: -10,
+  },
+  policyText: {
+    fontSize: 12,
+  },
+  policyLink: {
+    color: '#0a7ea4',
+    fontSize: 12,
     fontWeight: 'bold',
   },
 });

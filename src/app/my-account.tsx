@@ -5,23 +5,33 @@ import { ThemedView } from '@/components/themed-view';
 import { useAuth } from '@/context/AuthContext';
 import { Stack } from 'expo-router';
 import { useTheme } from '@/hooks/use-theme';
+import { authService } from '@/services/auth';
 
 export default function MyAccountScreen() {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const theme = useTheme();
 
   const [isEditing, setIsEditing] = useState(false);
-  const [name, setName] = useState(user?.name || '');
-  const [phone, setPhone] = useState('');
+  const [name, setName] = useState(user?.fullName || '');
+  const [phone, setPhone] = useState(user?.phone || '');
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    console.log("Saving profile...");
     if (!name.trim()) {
+      console.log("FEF")
       Alert.alert('Error', 'Name cannot be empty.');
       return;
     }
-    // TODO: Call API to update user profile
-    setIsEditing(false);
-    Alert.alert('Success', 'Profile updated successfully!');
+    try {
+      console.log("888")
+      const updatedProfile = await authService.updateProfile({ fullName: name, phone: phone });
+      updateUser(updatedProfile); // <--- Update the global state here!
+      setIsEditing(false);
+      Alert.alert('Success', 'Profile updated successfully!');
+    } catch (error) {
+      console.error('Update profile error:', error);
+      Alert.alert('Error', 'Failed to update profile.');
+    }
   };
 
   return (
@@ -40,11 +50,11 @@ export default function MyAccountScreen() {
           <ThemedText style={styles.label}>Full Name</ThemedText>
           <TextInput
             style={[
-              styles.input, 
-              { 
-                backgroundColor: isEditing ? theme.background : theme.backgroundElement, 
-                borderColor: theme.backgroundSelected, 
-                color: isEditing ? theme.text : theme.textSecondary 
+              styles.input,
+              {
+                backgroundColor: isEditing ? theme.background : theme.backgroundElement,
+                borderColor: theme.backgroundSelected,
+                color: isEditing ? theme.text : theme.textSecondary
               }
             ]}
             value={name}
@@ -63,16 +73,16 @@ export default function MyAccountScreen() {
             editable={false} // Email usually cannot be changed here easily
           />
         </View>
-        
+
         <View style={styles.formGroup}>
           <ThemedText style={styles.label}>Phone Number</ThemedText>
           <TextInput
             style={[
-              styles.input, 
-              { 
-                backgroundColor: isEditing ? theme.background : theme.backgroundElement, 
-                borderColor: theme.backgroundSelected, 
-                color: isEditing ? theme.text : theme.textSecondary 
+              styles.input,
+              {
+                backgroundColor: isEditing ? theme.background : theme.backgroundElement,
+                borderColor: theme.backgroundSelected,
+                color: isEditing ? theme.text : theme.textSecondary
               }
             ]}
             value={phone}
@@ -124,7 +134,7 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   avatarText: {
-    fontSize: 48,
+    fontSize: 36,
     fontWeight: 'bold',
     color: '#fff',
   },
